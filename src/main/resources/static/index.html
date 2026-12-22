@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Front Desk</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Front desk navigation">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">+</span>
+                <div>
+                    <p class="brand-kicker">Riverside Clinic</p>
+                    <h1>Health Front Desk</h1>
+                </div>
+            </div>
+            <nav>
+                <button type="button" class="nav-btn is-active" data-view="dashboard" data-testid="nav-dashboard" aria-current="page">Dashboard</button>
+                <button type="button" class="nav-btn" data-view="checkin" data-testid="nav-checkin">Check-In</button>
+                <button type="button" class="nav-btn" data-view="appointments" data-testid="nav-appointments">Appointments</button>
+                <button type="button" class="nav-btn" data-view="queue" data-testid="nav-queue">Waiting Room</button>
+                <button type="button" class="nav-btn" data-view="directory" data-testid="nav-directory">Patient Directory</button>
+            </nav>
+            <p class="sidebar-note">Sample data is stored in memory and resets when the app restarts.</p>
+        </aside>
+
+        <main id="main" class="main">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">Clinic operations</p>
+                    <h2 id="view-title" data-testid="view-title">Dashboard</h2>
+                </div>
+                <button type="button" class="btn btn-secondary" id="reset-data" data-testid="reset-data">Reset sample data</button>
+            </header>
+
+            <div id="toast" class="toast" role="status" aria-live="polite" hidden data-testid="toast">
+                <span data-testid="toast-message"></span>
+            </div>
+
+            <section id="view-dashboard" class="view is-visible" data-testid="view-dashboard">
+                <div class="stat-grid">
+                    <article class="stat-card">
+                        <p>Registered patients</p>
+                        <strong data-testid="stat-patients">0</strong>
+                    </article>
+                    <article class="stat-card">
+                        <p>Scheduled appointments</p>
+                        <strong data-testid="stat-appointments">0</strong>
+                    </article>
+                    <article class="stat-card">
+                        <p>Waiting in queue</p>
+                        <strong data-testid="stat-waiting">0</strong>
+                    </article>
+                    <article class="stat-card">
+                        <p>Currently called</p>
+                        <strong data-testid="stat-called">0</strong>
+                    </article>
+                </div>
+                <div class="panel">
+                    <h3>Today at the front desk</h3>
+                    <p>Register walk-in patients, book visits, manage the waiting room, and keep the patient directory current. Use the left navigation to move between the four core workflows.</p>
+                    <div class="quick-actions">
+                        <button type="button" class="btn btn-primary" data-jump="checkin" data-testid="quick-checkin">Register a patient</button>
+                        <button type="button" class="btn btn-secondary" data-jump="appointments" data-testid="quick-appointments">Book an appointment</button>
+                        <button type="button" class="btn btn-secondary" data-jump="queue" data-testid="quick-queue">Open waiting room</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-checkin" class="view" data-testid="view-checkin" hidden>
+                <div class="panel">
+                    <h3>Patient check-in and registration</h3>
+                    <p class="muted">Capture the visit details, then register the patient. Choose whether they should join the waiting room immediately.</p>
+                    <form id="checkin-form" data-testid="checkin-form" novalidate>
+                        <div class="form-grid">
+                            <label>
+                                Full name
+                                <input id="patient-fullname" name="fullName" data-testid="patient-fullname" autocomplete="name" required>
+                                <span class="field-error" data-testid="error-fullname"></span>
+                            </label>
+                            <label>
+                                Phone number
+                                <input id="patient-phone" name="phoneNumber" data-testid="patient-phone" autocomplete="tel" required>
+                                <span class="field-error" data-testid="error-phone"></span>
+                            </label>
+                            <label>
+                                Age
+                                <input id="patient-age" name="age" type="number" min="0" max="120" data-testid="patient-age" required>
+                                <span class="field-error" data-testid="error-age"></span>
+                            </label>
+                            <label>
+                                Department
+                                <select id="patient-department" name="department" data-testid="patient-department" required></select>
+                                <span class="field-error" data-testid="error-department"></span>
+                            </label>
+                            <label class="span-2">
+                                Visit reason
+                                <input id="patient-reason" name="visitReason" data-testid="patient-reason" required>
+                                <span class="field-error" data-testid="error-reason"></span>
+                            </label>
+                            <fieldset class="span-2">
+                                <legend>Priority</legend>
+                                <div class="choice-row">
+                                    <label class="choice"><input type="radio" name="priority" value="NORMAL" data-testid="priority-normal" checked> Normal</label>
+                                    <label class="choice"><input type="radio" name="priority" value="URGENT" data-testid="priority-urgent"> Urgent</label>
+                                    <label class="choice"><input type="radio" name="priority" value="EMERGENCY" data-testid="priority-emergency"> Emergency</label>
+                                </div>
+                                <span class="field-error" data-testid="error-priority"></span>
+                            </fieldset>
+                            <label class="checkbox span-2">
+                                <input type="checkbox" id="checkin-now" name="checkInNow" data-testid="checkin-now" checked>
+                                Add this patient to the waiting room now
+                            </label>
+                        </div>
+                        <p id="checkin-form-error" class="form-error" data-testid="checkin-form-error" hidden></p>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" data-testid="checkin-submit">Register patient</button>
+                            <button type="reset" class="btn btn-secondary" data-testid="checkin-reset">Clear form</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section id="view-appointments" class="view" data-testid="view-appointments" hidden>
+                <div class="split">
+                    <div class="panel">
+                        <h3>Book an appointment</h3>
+                        <form id="appointment-form" data-testid="appointment-form" novalidate>
+                            <div class="form-grid">
+                                <label class="span-2">
+                                    Patient
+                                    <select id="appointment-patient" name="patientId" data-testid="appointment-patient" required></select>
+                                    <span class="field-error" data-testid="error-appointment-patient"></span>
+                                </label>
+                                <label>
+                                    Department
+                                    <select id="appointment-department" name="department" data-testid="appointment-department" required></select>
+                                    <span class="field-error" data-testid="error-appointment-department"></span>
+                                </label>
+                                <label>
+                                    Doctor
+                                    <select id="appointment-doctor" name="doctorName" data-testid="appointment-doctor" required></select>
+                                    <span class="field-error" data-testid="error-appointment-doctor"></span>
+                                </label>
+                                <label>
+                                    Date
+                                    <input id="appointment-date" name="date" type="date" data-testid="appointment-date" required>
+                                    <span class="field-error" data-testid="error-appointment-date"></span>
+                                </label>
+                                <label>
+                                    Time slot
+                                    <select id="appointment-time" name="timeSlot" data-testid="appointment-time" required></select>
+                                    <span class="field-error" data-testid="error-appointment-time"></span>
+                                </label>
+                                <label class="span-2">
+                                    Notes
+                                    <input id="appointment-notes" name="notes" data-testid="appointment-notes">
+                                </label>
+                            </div>
+                            <p id="appointment-form-error" class="form-error" data-testid="appointment-form-error" hidden></p>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary" data-testid="appointment-submit">Book appointment</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-head">
+                            <h3>Upcoming appointments</h3>
+                            <label class="inline-filter">
+                                Status
+                                <select id="appointment-filter" data-testid="appointment-filter">
+                                    <option value="">All statuses</option>
+                                    <option value="SCHEDULED">Scheduled</option>
+                                    <option value="CHECKED_IN">Checked in</option>
+                                    <option value="COMPLETED">Completed</option>
+                                    <option value="CANCELLED">Cancelled</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="table-wrap">
+                            <table data-testid="appointments-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Patient</th>
+                                        <th>Doctor</th>
+                                        <th>When</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="appointments-body" data-testid="appointments-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-queue" class="view" data-testid="view-queue" hidden>
+                <div class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h3>Waiting room queue</h3>
+                            <p class="muted" data-testid="now-serving">Now serving: none</p>
+                        </div>
+                        <div class="queue-toolbar">
+                            <label class="inline-filter">
+                                Queue status
+                                <select id="queue-filter" data-testid="queue-filter">
+                                    <option value="ALL">All statuses</option>
+                                    <option value="WAITING">Waiting</option>
+                                    <option value="CALLED">Called</option>
+                                    <option value="COMPLETED">Completed</option>
+                                </select>
+                            </label>
+                            <button type="button" class="btn btn-primary" id="call-next" data-testid="call-next">Call next patient</button>
+                        </div>
+                    </div>
+                    <p id="queue-error" class="form-error" data-testid="queue-error" hidden></p>
+                    <div class="table-wrap">
+                        <table data-testid="queue-table">
+                            <thead>
+                                <tr>
+                                    <th>Ticket</th>
+                                    <th>Patient</th>
+                                    <th>Department</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="queue-body" data-testid="queue-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-directory" class="view" data-testid="view-directory" hidden>
+                <div class="panel">
+                    <h3>Patient directory</h3>
+                    <form id="search-form" class="search-bar" data-testid="search-form">
+                        <label>
+                            Search by name, ID, or phone
+                            <input id="patient-search" data-testid="patient-search" placeholder="Maya, P-1001, or 555-010-1001">
+                        </label>
+                        <label>
+                            Department
+                            <select id="search-department" data-testid="search-department">
+                                <option value="">All departments</option>
+                            </select>
+                        </label>
+                        <button type="submit" class="btn btn-primary" data-testid="patient-search-submit">Search</button>
+                    </form>
+                    <div class="table-wrap">
+                        <table data-testid="patients-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Phone</th>
+                                    <th>Age</th>
+                                    <th>Department</th>
+                                    <th>Priority</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="patients-body" data-testid="patients-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="panel" id="patient-detail-panel" data-testid="patient-detail-panel" hidden>
+                    <h3>Patient details</h3>
+                    <dl class="detail-grid" data-testid="patient-details">
+                        <div><dt>Patient ID</dt><dd data-testid="detail-id"></dd></div>
+                        <div><dt>Visit reason</dt><dd data-testid="detail-reason"></dd></div>
+                    </dl>
+                    <form id="edit-patient-form" data-testid="edit-patient-form" novalidate>
+                        <input type="hidden" id="edit-patient-id" data-testid="edit-patient-id">
+                        <div class="form-grid">
+                            <label>
+                                Full name
+                                <input id="edit-fullname" data-testid="edit-fullname" required>
+                                <span class="field-error" data-testid="error-edit-fullname"></span>
+                            </label>
+                            <label>
+                                Phone number
+                                <input id="edit-phone" data-testid="edit-phone" required>
+                                <span class="field-error" data-testid="error-edit-phone"></span>
+                            </label>
+                            <label>
+                                Age
+                                <input id="edit-age" type="number" min="0" max="120" data-testid="edit-age" required>
+                                <span class="field-error" data-testid="error-edit-age"></span>
+                            </label>
+                            <label>
+                                Department
+                                <select id="edit-department" data-testid="edit-department" required></select>
+                            </label>
+                            <label class="span-2">
+                                Visit reason
+                                <input id="edit-reason" data-testid="edit-reason" required>
+                            </label>
+                            <label>
+                                Priority
+                                <select id="edit-priority" data-testid="edit-priority">
+                                    <option value="NORMAL">Normal</option>
+                                    <option value="URGENT">Urgent</option>
+                                    <option value="EMERGENCY">Emergency</option>
+                                </select>
+                            </label>
+                        </div>
+                        <p id="edit-form-error" class="form-error" data-testid="edit-form-error" hidden></p>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" data-testid="patient-save">Save changes</button>
+                            <button type="button" class="btn btn-secondary" id="edit-cancel" data-testid="edit-cancel">Close</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/js/app.js"></script>
+</body>
+</html>
